@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Gulabi Nagar: City of Legends</title>
+<meta name="claude:search" content="A 3D open-world action adventure game set in an Indian city. Walk, drive cars, bikes and auto-rickshaws, fight goons, finish missions and upgrade at a garage, with keyboard or touch controls.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="err" style="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#8a1c1c;color:#fff;padding:10px 14px;font:15px sans-serif;text-align:center">ગેમનો કોડ ચાલી રહ્યો નથી. આ ફાઇલ HTML Viewer માં નહીં, <b>Chrome</b> માં ખોલો.<br>JavaScript is not running. Open this file in Chrome.</div>
+<script src="js/errors.js"></script>
+<canvas id="game"></canvas>
+<div class="box" id="stats"><div id="info"></div><div id="hp"><i></i></div></div>
+<canvas id="map" width="220" height="220"></canvas>
+<div class="box" id="mission"></div>
+<div id="toast"></div>
+<div id="bubble"></div>
+<div class="box" id="wanted"></div>
+<div id="cross">+</div>
+<div id="weap"><button data-w="0" aria-label="Pistol"><b>1</b><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M5 4H35V9H20L18 18H10L12 9H5Z"/></svg>Pistol</button><button data-w="1" aria-label="Rifle"><b>2</b><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M1 8H10V6H28V8H39V10H28V12H25L28 19H22L19 12H14L11 16H8L9 11L1 14Z"/></svg>Rifle</button><button data-w="2" aria-label="Shotgun"><b>3</b><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M1 9H13V7H39V9H24V10H39V12H32V14H22V12H14L2 16Z"/></svg>Shotgun</button><button data-w="3" aria-label="Sniper"><b>4</b><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M1 10H12L14 8H16V5H12V2H30V5H24V8H26V9H39V11H24L22 13H19L18 16H15V13L1 17Z"/></svg>Sniper</button></div>
+<div id="touch"><div id="joy"><div id="knob"></div></div>
+<div id="steer"><button data-k="KeyA">◀</button><button data-k="KeyD">▶</button></div>
+<div id="sys"><button data-k="KeyM">📱 Phone</button><button data-k="KeyN">🌙 / ☀️</button><button class="car" data-k="KeyT">Camera</button><button class="car" data-k="KeyL">Lights</button><button class="car" data-k="KeyZ">◀ Signal</button><button class="car" data-k="KeyX">Signal ▶</button><button data-k="KeyP">Pause</button><button data-k="KeyG">Garage</button><button data-k="KeyH">Horn</button></div>
+<div id="btns"><button class="foot" data-k="KeyR">Reload</button><button class="foot" data-k="Aim">Aim</button><button class="foot" data-k="Fire">Fire</button>
+<button class="foot" data-k="KeyF">Punch</button><button class="foot" data-k="KeyV">Kick</button><button class="foot" data-k="Attack">Attack</button>
+<button class="foot" data-k="ShiftLeft">Run</button><button class="foot" data-k="Space">Jump</button><button data-k="KeyE">Enter / Exit</button>
+<button class="car" data-k="KeyS">Reverse</button><button class="car" data-k="ShiftLeft">Boost</button>
+<button class="car" data-k="Space">Hand brake</button><button class="car" data-k="KeyB">Brake</button><button class="car" data-k="KeyW">Gas</button><button class="car fly" data-k="Space">Up</button><button class="car fly" data-k="KeyC">Down</button></div></div>
+<button id="phoneBtn">📱 Phone (M)</button>
+<button id="dayBtn" class="alt">🌙 Night</button>
+<div id="phone"><button id="phoneX" class="alt">Close phone</button>
+<h3>Cheat codes</h3><input id="code" placeholder="Enter a code" autocomplete="off"><button id="codeGo">Use code</button><button id="busGo" class="alt">🚌 Spawn bus (BUS666)</button>
+<p>CAR111 car, BIKE222 bike, AUTO333 auto-rickshaw, FLY444 flying car (Space up, C down), CYCLE555 bicycle, BUS666 bus</p>
+<h3>Online profile</h3><input id="uname" placeholder="Username" maxlength="14"><input id="host" placeholder="Server address"><button id="join">Join world</button><p id="net">Offline</p>
+<h3>Friends</h3><input id="fname" placeholder="Friend’s username" maxlength="14"><button id="addF">+ Add Friend</button><div id="reqs"></div><div id="friends"></div>
+<h3>Players in this world</h3><div id="players"></div></div>
+<div id="rotate"><div style="font-size:54px">📱↻</div><p>ફોન આડો કરો<br>Turn your phone sideways</p><button id="upright">ઊભું જ રમવું છે</button></div>
+<div id="taxi"><h3>🛺 ક્યાં જવું છે?</h3><div id="places"></div><select id="stateGo"><option value="">રાજ્ય વિસ્તાર પસંદ કરો…</option></select><br><button id="snatch">રિક્ષા છીનવીને ચલાવો</button><button id="taxiX" class="alt">રહેવા દો</button></div>
+<div id="menu"><h1>Gulabi Nagar</h1><p id="msg">Ride through the pink city, stop the goons and become a local legend.</p>
+<button id="play">Start game</button><button id="again" class="alt" hidden>Restart game</button>
+<p>Move: WASD or arrows. Run or boost: Shift. Jump: Space. Look: mouse.<br>Driving: T camera, L headlights, Z / X indicators. Turn camera 360°: mouse, drag, or , and . keys. Night or morning: N. Phone: M. Fire: left click. Aim: right click. Weapons: 1–4 or Q. Reload: R.<br>Punch: F. Kick: V. Enter or exit: E. Garage: G. Horn: H. Pause: P.<br>Driving: W gas, S brake then reverse, A/D steer, B brake, Space hand brake.</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script src="js/01-setup.js"></script>
+<script src="js/02-city.js"></script>
+<script src="js/03-characters-vehicles.js"></script>
+<script src="js/04-sound.js"></script>
+<script src="js/05-player-missions.js"></script>
+<script src="js/06-weapons-controls.js"></script>
+<script src="js/07-police.js"></script>
+<script src="js/08-phone-online.js"></script>
+<script src="js/09-world-extras.js"></script>
+<script src="js/10-main-loop.js"></script>
+</body>
+</html>
